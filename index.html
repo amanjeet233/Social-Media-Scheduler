@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Social Media Scheduler</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div>
+    <h1>📅 Social Media Scheduler</h1>
+    <p>Plan & schedule your posts in one place</p>
+  </div>
+  <button id="darkToggle">🌙</button>
+</header>
+
+<div id="toast"></div>
+
+<main class="container">
+
+  <!-- ANALYTICS DASHBOARD -->
+  <section class="card">
+    <h2>📊 Analytics</h2>
+    <div class="analytics">
+      <div class="stat">
+        <h3 id="totalPosts">0</h3>
+        <p>Total Posts</p>
+      </div>
+      <div class="stat">
+        <h3 id="scheduledPosts">0</h3>
+        <p>Scheduled</p>
+      </div>
+      <div class="stat">
+        <h3 id="publishedPosts">0</h3>
+        <p>Published</p>
+      </div>
+      <div class="stat">
+        <h3 id="draftPosts">0</h3>
+        <p>Drafts</p>
+      </div>
+    </div>
+    <div class="platform-stats">
+      <h3>Platform Distribution</h3>
+      <div id="platformChart"></div>
+    </div>
+  </section>
+
+  <!-- POST TEMPLATES -->
+  <section class="card">
+    <h2>📋 Templates</h2>
+    <select id="templateSelect">
+      <option value="">Select Template</option>
+    </select>
+    <button id="saveTemplateBtn">💾 Save as Template</button>
+    <input type="text" id="templateName" placeholder="Template Name">
+  </section>
+
+  <!-- CREATE / EDIT POST -->
+  <section class="card">
+    <h2 id="formTitle">📝 Create Post</h2>
+
+    <input type="hidden" id="editId">
+
+    <label>Title</label>
+    <input type="text" id="title">
+
+    <label>Content</label>
+    <textarea id="content"></textarea>
+    <div id="charCounter" class="char-counter">0 characters</div>
+
+    <label>Category/Tags</label>
+    <input type="text" id="tags" placeholder="e.g., Marketing, Personal, Events">
+
+    <label>Status</label>
+    <select id="status">
+      <option value="scheduled">Scheduled</option>
+      <option value="draft">Draft</option>
+    </select>
+
+    <label>Repeat</label>
+    <select id="repeat">
+      <option value="none">None</option>
+      <option value="daily">Daily</option>
+      <option value="weekly">Weekly</option>
+      <option value="monthly">Monthly</option>
+    </select>
+    <input type="file" id="image" accept="image/*">
+    <img id="preview">
+
+    <label>Platforms</label>
+    <div class="platforms">
+      <div class="platform-card" data-value="Twitter">🐦 Twitter</div>
+      <div class="platform-card" data-value="Facebook">📘 Facebook</div>
+      <div class="platform-card" data-value="Instagram">📸 Instagram</div>
+      <div class="platform-card" data-value="LinkedIn">💼 LinkedIn</div>
+    </div>
+
+    <label>Date & Time</label>
+    <div class="datetime">
+      <input type="date" id="date">
+      <input type="time" id="time">
+    </div>
+
+    <button id="saveBtn">💾 Save Post</button>
+    <button id="previewBtn">👁️ Preview</button>
+  </section>
+
+  <!-- PREVIEW MODAL -->
+  <div id="previewModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Post Preview</h2>
+      <div id="previewContent"></div>
+    </div>
+  </div>
+
+  <!-- CALENDAR VIEW -->
+  <section class="card">
+    <h2>📅 Calendar View</h2>
+    <div id="calendar"></div>
+  </section>
+
+  <!-- POSTS -->
+  <section class="card">
+    <h2>📋 Scheduled Posts</h2>
+    <input type="text" id="search" placeholder="Search posts...">
+    <div class="bulk-actions">
+      <button id="selectAllBtn">Select All</button>
+      <button id="bulkDeleteBtn">🗑️ Delete Selected</button>
+      <button id="bulkPublishBtn">✅ Publish Selected</button>
+      <button id="exportBtn">📤 Export</button>
+      <input type="file" id="importFile" accept=".json" style="display:none;">
+      <button id="importBtn">📥 Import</button>
+    </div>
+    <div id="postList"></div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

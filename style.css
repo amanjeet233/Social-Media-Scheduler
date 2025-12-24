@@ -1,0 +1,410 @@
+:root {
+  --bg: #f3f5fb;
+  --card: #ffffff;
+  --text: #222;
+  --primary: #2f3db8;
+}
+
+body.dark {
+  --bg: #0e1325;
+  --card: #1b2045;
+  --text: #f2f3ff;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* HEADER */
+.topbar {
+  background: linear-gradient(135deg, #4b5bdc, #2f3db8);
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar div {
+  flex: 1;
+  text-align: center;
+}
+
+#darkToggle {
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#darkToggle:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* LAYOUT */
+.container {
+  max-width: 1300px;
+  margin: 30px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+  animation: fadeUp 0.4s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* INPUTS */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+textarea { height: 90px; }
+
+/* CHARACTER COUNTER */
+.char-counter {
+  font-size: 12px;
+  color: #666;
+  text-align: right;
+  margin-top: 5px;
+}
+
+/* ANALYTICS */
+.analytics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  text-align: center;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.stat h3 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.stat p {
+  margin: 5px 0 0 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.platform-stats {
+  margin-top: 20px;
+}
+
+.platform-stats h3 {
+  margin-bottom: 10px;
+}
+
+#platformChart {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.platform-stat {
+  background: rgba(47, 61, 184, 0.1);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+/* IMAGE */
+#preview {
+  display: none;
+  margin-top: 10px;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* PLATFORMS */
+.platforms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin-top: 10px;
+}
+
+.platform-card {
+  padding: 14px;
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  font-weight: 600;
+  background: #eef1ff;
+  color: #2f3db8;
+  border: 1px solid #d6dcff;
+  transition: all 0.25s ease;
+}
+
+.platform-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(47,61,184,0.25);
+}
+
+.platform-card.active {
+  background: linear-gradient(135deg, #4b5bdc, #2f3db8);
+  color: white;
+  box-shadow: 0 15px 35px rgba(47,61,184,0.5);
+}
+
+/* DARK FIX */
+body.dark .platform-card {
+  background: rgba(79,92,224,0.25);
+  color: #eaeaff;
+  border: none;
+}
+
+/* DATE TIME */
+.datetime {
+  display: flex;
+  gap: 10px;
+}
+
+/* BUTTON */
+button {
+  margin-top: 16px;
+  width: 100%;
+  padding: 12px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* POSTS */
+.post {
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+  padding: 14px 0;
+}
+
+.post img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.post button {
+  margin-top: 6px;
+  margin-right: 5px;
+  background: crimson;
+}
+
+/* SEARCH */
+#search {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* BULK ACTIONS */
+.bulk-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.bulk-actions button {
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #666;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.bulk-actions button:hover {
+  background: #555;
+}
+
+/* POST CHECKBOX */
+.post-checkbox {
+  margin-right: 10px;
+}
+
+/* CALENDAR */
+#calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+}
+
+.calendar-day {
+  padding: 10px;
+  border: 1px solid #ddd;
+  min-height: 60px;
+  background: #f9f9f9;
+}
+
+.calendar-day.has-posts {
+  background: #e3f2fd;
+  border-color: var(--primary);
+}
+
+.calendar-day .date {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.calendar-day .post-item {
+  font-size: 12px;
+  margin-bottom: 2px;
+  background: rgba(47, 61, 184, 0.1);
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+  background-color: var(--card);
+  margin: 15% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 80%;
+  max-width: 600px;
+  border-radius: 10px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: black;
+}
+
+/* PREVIEW CONTENT */
+#previewContent {
+  margin-top: 20px;
+}
+
+.preview-platform {
+  margin-bottom: 20px;
+  border: 1px solid #ddd;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.preview-platform h4 {
+  margin: 0 0 10px 0;
+  color: var(--primary);
+}
+
+/* TOAST */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--primary);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.3s;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+
+  .container {
+    margin: 20px auto;
+    padding: 0 15px;
+    gap: 20px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .platforms {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .datetime {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    padding: 12px 15px;
+  }
+
+  .container {
+    padding: 0 10px;
+    gap: 15px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+}
